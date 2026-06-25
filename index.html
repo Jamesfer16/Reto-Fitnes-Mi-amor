@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Plan Fit · Gianella</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --g1:#1a4a35;--g2:#2d7a55;--g3:#3ea872;--gl:#c8f0dc;--gp:#edfaf3;
+  --cream:#faf8f3;--td:#1a2218;--tm:#3d5048;--mu:#7a9085;
+  --acc:#f5c842;--acd:#c49a10;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--cream);color:var(--td);line-height:1.6}
+
+/* NAV */
+nav{position:fixed;top:0;width:100%;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:.85rem 2rem;background:rgba(250,248,243,.93);backdrop-filter:blur(8px);border-bottom:1px solid rgba(46,122,85,.12)}
+.nav-logo{font-family:'Instrument Serif',serif;font-size:1.2rem;color:var(--g1)}
+.nav-logo em{font-style:italic;color:var(--g3)}
+.nav-tabs{display:flex;gap:.25rem}
+.nav-tab{background:none;border:1px solid transparent;border-radius:100px;padding:.35rem .9rem;font-family:'Plus Jakarta Sans',sans-serif;font-size:.8rem;color:var(--tm);cursor:pointer;transition:all .2s}
+.nav-tab:hover,.nav-tab.active{background:var(--g1);color:#fff;border-color:var(--g1)}
+
+/* HERO */
+.hero{min-height:55vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:7rem 1.5rem 3rem;background:radial-gradient(ellipse 80% 60% at 50% 20%,rgba(62,168,114,.11) 0%,transparent 70%)}
+.eyebrow{display:inline-block;background:var(--gl);color:var(--g1);font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:.3rem .9rem;border-radius:100px;margin-bottom:1.2rem}
+.hero h1{font-family:'Instrument Serif',serif;font-size:clamp(2.4rem,7vw,4.5rem);line-height:1.05;color:var(--g1);letter-spacing:-.03em;margin-bottom:.75rem}
+.hero h1 em{font-style:italic;color:var(--g3)}
+.hero-sub{font-size:1rem;color:var(--tm);max-width:440px;margin:0 auto 2rem}
+.hero-stats{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin-bottom:1.5rem}
+.hstat{background:#fff;border:1px solid rgba(46,122,85,.2);border-radius:100px;padding:.4rem 1rem;font-size:.82rem;color:var(--tm)}
+
+/* TABS CONTENT */
+.tab-panel{display:none;animation:fadein .35s ease}
+.tab-panel.active{display:block}
+@keyframes fadein{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* SECTION */
+section{padding:4rem 1.5rem}
+.container{max-width:860px;margin:0 auto}
+.stag{display:inline-block;font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--g3);margin-bottom:.6rem}
+h2{font-family:'Instrument Serif',serif;font-size:clamp(1.6rem,3.5vw,2.4rem);color:var(--g1);letter-spacing:-.02em;line-height:1.15;margin-bottom:1rem}
+h2 em{font-style:italic;color:var(--g3)}
+
+/* CALORIAS CARD */
+.kcal-strip{background:var(--g1);color:#fff;border-radius:20px;padding:1.75rem 2rem;display:flex;flex-wrap:wrap;gap:1.5rem;align-items:center;justify-content:space-between;margin-bottom:2.5rem}
+.kcal-main .num{font-family:'Instrument Serif',serif;font-size:3rem;color:var(--acc);line-height:1}
+.kcal-main .lbl{font-size:.8rem;opacity:.6;margin-top:.2rem}
+.kcal-breakdown{display:flex;gap:1.5rem;flex-wrap:wrap}
+.kb-item .k{font-size:1.3rem;font-weight:600;color:var(--acc)}
+.kb-item .kl{font-size:.72rem;opacity:.55}
+
+/* MEAL PLAN */
+.days-nav{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.75rem}
+.day-btn{background:#fff;border:1px solid rgba(46,122,85,.2);border-radius:100px;padding:.4rem 1rem;font-size:.82rem;cursor:pointer;color:var(--tm);font-family:'Plus Jakarta Sans',sans-serif;transition:all .2s}
+.day-btn:hover,.day-btn.active{background:var(--g1);color:#fff;border-color:var(--g1)}
+.meal-day{display:none}
+.meal-day.active{display:block}
+.meals-grid{display:grid;gap:1rem}
+.meal-card{background:#fff;border:1px solid rgba(46,122,85,.14);border-radius:16px;padding:1.25rem 1.5rem;display:grid;grid-template-columns:auto 1fr;gap:1rem;align-items:start}
+.meal-time{font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);min-width:80px;margin-top:.15rem}
+.meal-name{font-size:.95rem;font-weight:600;color:var(--g1);margin-bottom:.3rem}
+.meal-desc{font-size:.83rem;color:var(--tm);line-height:1.55}
+.meal-kcal{display:inline-block;background:var(--gp);color:var(--g2);font-size:.72rem;font-weight:600;padding:.2rem .6rem;border-radius:100px;margin-top:.4rem}
+
+/* TIPS */
+.tips-list{display:flex;flex-direction:column;gap:.75rem;margin-top:1.5rem}
+.tip{background:#fff;border:1px solid rgba(46,122,85,.13);border-radius:14px;padding:1rem 1.25rem;display:flex;gap:.9rem;align-items:flex-start}
+.tip-icon{font-size:1.25rem;flex-shrink:0;margin-top:.05rem}
+.tip-body h4{font-size:.9rem;font-weight:600;color:var(--g1);margin-bottom:.25rem}
+.tip-body p{font-size:.83rem;color:var(--tm);line-height:1.55}
+
+/* RUTINAS */
+.week-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-top:1.75rem}
+.day-card{background:#fff;border:1px solid rgba(46,122,85,.14);border-radius:16px;overflow:hidden}
+.day-header{background:var(--g1);color:#fff;padding:.75rem 1.25rem;display:flex;align-items:center;justify-content:space-between}
+.day-header h3{font-size:.9rem;font-weight:600}
+.day-type{font-size:.7rem;background:rgba(255,255,255,.15);padding:.2rem .6rem;border-radius:100px}
+.day-body{padding:1.1rem 1.25rem}
+.exercise-list{list-style:none;display:flex;flex-direction:column;gap:.6rem}
+.exercise-list li{font-size:.83rem;color:var(--tm);display:flex;align-items:baseline;gap:.5rem}
+.exercise-list li::before{content:"▸";color:var(--g3);font-size:.7rem;flex-shrink:0}
+.ex-sets{margin-left:auto;font-size:.75rem;font-weight:600;color:var(--g2);white-space:nowrap}
+.rest-card{background:var(--gp);border:1px solid rgba(46,122,85,.14);border-radius:16px;padding:1.25rem;text-align:center}
+.rest-card .ri{font-size:2rem;margin-bottom:.5rem}
+.rest-card h3{font-size:.9rem;font-weight:600;color:var(--g1)}
+.rest-card p{font-size:.8rem;color:var(--mu);margin-top:.25rem}
+
+/* EDUCACION */
+.edu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin-top:1.75rem}
+.edu-card{background:#fff;border:1px solid rgba(46,122,85,.14);border-radius:16px;padding:1.4rem}
+.edu-card .ei{font-size:1.6rem;margin-bottom:.75rem}
+.edu-card h3{font-size:.95rem;font-weight:600;color:var(--g1);margin-bottom:.5rem}
+.edu-card p{font-size:.83rem;color:var(--tm);line-height:1.6}
+.edu-card ul{margin-top:.5rem;padding-left:1rem;font-size:.82rem;color:var(--tm);line-height:1.7}
+
+/* PROGRESO */
+.progress-section{background:var(--g1);color:#fff;border-radius:20px;padding:2rem;margin-top:2rem}
+.progress-section h3{font-family:'Instrument Serif',serif;font-size:1.4rem;color:var(--acc);margin-bottom:1rem}
+.week-progress{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.wp-item{background:rgba(255,255,255,.08);border-radius:12px;padding:1rem;text-align:center}
+.wp-item .wn{font-family:'Instrument Serif',serif;font-size:1.8rem;color:var(--acc)}
+.wp-item .wl{font-size:.75rem;opacity:.6;margin-top:.2rem}
+
+/* FOOTER */
+footer{background:#111c16;color:rgba(255,255,255,.45);text-align:center;padding:1.75rem;font-size:.78rem}
+footer strong{color:rgba(255,255,255,.7)}
+
+/* MENSAJE DE JAMES */
+.love-note{
+  background:linear-gradient(135deg,#1a4a35 0%,#2d7a55 100%);
+  border-radius:20px;padding:1.5rem 1.75rem;
+  margin:2rem 0;
+  display:flex;gap:1rem;align-items:flex-start;
+  position:relative;overflow:hidden;
+}
+.love-note::before{
+  content:'💚';font-size:5rem;
+  position:absolute;right:-0.5rem;top:-0.5rem;
+  opacity:.12;line-height:1;
+}
+.love-note-avatar{
+  width:38px;height:38px;border-radius:50%;
+  background:var(--acc);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.85rem;font-weight:600;color:#1a4a35;
+  flex-shrink:0;margin-top:.1rem;
+}
+.love-note-body{}
+.love-note-who{font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:.3rem}
+.love-note-text{font-size:.9rem;color:#fff;line-height:1.6;font-style:italic;}
+.love-note-text strong{font-style:normal;color:var(--acc)}
+
+/* RESPONSIVE MÓVIL */
+@media(max-width:640px){
+  nav{padding:.7rem 1rem;gap:.5rem}
+  .nav-logo{font-size:1rem}
+  .nav-tabs{gap:.2rem;flex-wrap:wrap}
+  .nav-tab{padding:.28rem .55rem;font-size:.72rem}
+  .hero{padding:6rem 1rem 2.5rem;min-height:auto}
+  .hero h1{font-size:2.2rem}
+  .hero-sub{font-size:.9rem}
+  .hstat{font-size:.75rem;padding:.3rem .75rem}
+  section{padding:2.5rem 1rem}
+  .kcal-strip{flex-direction:column;gap:1rem;padding:1.25rem}
+  .kcal-main .num{font-size:2.4rem}
+  .kcal-breakdown{gap:1rem}
+  .meal-card{grid-template-columns:1fr;gap:.4rem}
+  .meal-time{min-width:unset;font-size:.7rem}
+  .days-nav{gap:.4rem}
+  .day-btn{font-size:.76rem;padding:.35rem .75rem}
+  .week-grid{grid-template-columns:1fr}
+  .week-progress{grid-template-columns:1fr;gap:.75rem}
+  .edu-grid{grid-template-columns:1fr}
+  .tip{gap:.7rem}
+  .love-note{padding:1.1rem 1.25rem}
+  .love-note-text{font-size:.85rem}
+}
+@media(max-width:380px){
+  .nav-tab{padding:.25rem .45rem;font-size:.68rem}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Gianella <em>Fit</em></div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showTab('alimentacion',this)">Alimentación</button>
+    <button class="nav-tab" onclick="showTab('rutinas',this)">Rutinas</button>
+    <button class="nav-tab" onclick="showTab('tips',this)">Tips</button>
+    <button class="nav-tab" onclick="showTab('educacion',this)">Nutrición</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="eyebrow">💚 Reto Fit Julio · Modo Reset</div>
+  <h1>Tu plan, <em>Gianella</em></h1>
+  <p class="hero-sub">21 días de alimentación real, entrenamiento en casa y hábitos que cambian todo. Diseñado para ti.</p>
+  <div class="hero-stats">
+    <span class="hstat">📏 1.61 m</span>
+    <span class="hstat">🏋️ 3 días/semana</span>
+    <span class="hstat">📅 21 días</span>
+  </div>
+</div>
+
+<!-- ═══════════ ALIMENTACIÓN ═══════════ -->
+<div id="tab-alimentacion" class="tab-panel active">
+<section>
+<div class="container">
+  <div class="stag">Plan alimenticio</div>
+  <h2>Qué comer <em>cada día</em></h2>
+
+  <div class="kcal-strip">
+    <div class="kcal-main">
+      <div class="num">1,450</div>
+      <div class="lbl">calorías diarias recomendadas</div>
+    </div>
+    <div class="kcal-breakdown">
+      <div class="kb-item"><div class="k">40%</div><div class="kl">Carbohidratos</div></div>
+      <div class="kb-item"><div class="k">30%</div><div class="kl">Proteínas</div></div>
+      <div class="kb-item"><div class="k">30%</div><div class="kl">Grasas sanas</div></div>
+    </div>
+  </div>
+
+  <div class="love-note">
+    <div class="love-note-avatar">J</div>
+    <div class="love-note-body">
+      <div class="love-note-who">James para Gianella 💚</div>
+      <div class="love-note-text">Preparé este plan pensando en ti, en lo que te gusta y en lo que sé que puedes lograr. <strong>Eres más fuerte de lo que crees</strong>, y cada comida saludable que elijas es una victoria. ¡Tú puedes, mi amor!</div>
+    </div>
+  </div>
+  <p style="font-size:.85rem;color:var(--mu);margin-bottom:1.5rem">Selecciona el día para ver el menú completo. Puedes rotar los días según tu semana.</p>
+
+  <div class="days-nav">
+    <button class="day-btn active" onclick="showDay('d1',this)">Lunes</button>
+    <button class="day-btn" onclick="showDay('d2',this)">Martes</button>
+    <button class="day-btn" onclick="showDay('d3',this)">Miércoles</button>
+    <button class="day-btn" onclick="showDay('d4',this)">Jueves</button>
+    <button class="day-btn" onclick="showDay('d5',this)">Viernes</button>
+    <button class="day-btn" onclick="showDay('d6',this)">Sábado</button>
+    <button class="day-btn" onclick="showDay('d7',this)">Domingo</button>
+  </div>
+
+  <!-- DÍA 1 -->
+  <div id="d1" class="meal-day active">
+    <div class="meals-grid">
+      <div class="meal-card">
+        <div class="meal-time">Desayuno<br>7:00 am</div>
+        <div><div class="meal-name">Avena con fruta y huevo</div>
+        <div class="meal-desc">½ taza de avena cocida en agua o leche descremada · 1 manzana o plátano pequeño · 2 huevos hervidos o revueltos sin aceite</div>
+        <span class="meal-kcal">~380 kcal</span></div>
+      </div>
+      <div class="meal-card">
+        <div class="meal-time">Snack<br>10:30 am</div>
+        <div><div class="meal-name">Yogur griego con nueces</div>
+        <div class="meal-desc">1 yogur griego natural sin azúcar (150 g) · 8 nueces o almendras</div>
+        <span class="meal-kcal">~180 kcal</span></div>
+      </div>
+      <div class="meal-card">
+        <div class="meal-time">Almuerzo<br>1:00 pm</div>
+        <div><div class="meal-name">Arroz integral + pollo a la plancha + ensalada</div>
+        <div class="meal-desc">¾ taza de arroz integral · 120 g de pechuga de pollo a la plancha · ensalada de lechuga, tomate, pepino con limón y una pizca de sal</div>
+        <span class="meal-kcal">~480 kcal</span></div>
+      </div>
+      <div class="meal-card">
+        <div class="meal-time">Snack<br>4:00 pm</div>
+        <div><div class="meal-name">Fruta + proteína ligera</div>
+        <div class="meal-desc">1 pera o mandarina · 1 trozo pequeño de queso fresco (30 g) o 1 lata de atún al agua</div>
+        <span class="meal-kcal">~150 kcal</span></div>
+      </div>
+      <div class="meal-card">
+        <div class="meal-time">Cena<br>7:30 pm</div>
+        <div><div class="meal-name">Sopa de verduras + huevo</div>
+        <div class="meal-desc">Caldo de verduras con zanahoria, apio, zapallo y choclo · 1 huevo pochado encima · 1 tostada integral</div>
+        <span class="meal-kcal">~260 kcal</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DÍA 2 -->
+  <div id="d2" class="meal-day">
+    <div class="meals-grid">
+      <div class="meal-card">
+        <div class="meal-time">Desayuno<br>7:00 am</div>
+        <div><div class="meal-name">Tostadas integrales con palta</div>
+        <div class="meal-desc">2 tostadas de pan integral · ½ palta aplastada con limón · 1 huevo frito con spray o sin aceite · café o té sin azúcar</div>
+        <span class="meal-kcal">~370 kcal</span></div>
+      </div>
+      <div class="meal-card">
+        <div class="meal-time">Snack<br>10:30 am</div>
+        <div><div class="meal-name">Plátano con mantequilla de maní</div>
+        <div class="meal-desc">1 plátano mediano · 1 cucharadita de mantequilla de maní natural (sin azúcar)</div>
+        <span class="meal-kcal">~170 kcal</span></div>
+      </div>
+      <div class="meal-card">
+        <div class="meal-time">Almuerzo<br>1:00 pm</div>
+        <div><div class="meal-name">Menestra de lentejas + papa sancochada</div>
+        <div class="meal-desc">1 taza de lentejas guisadas con tomate y cebolla · 1 papa mediana sancochada · ensalada verde con aceite de oliva (1 cdita)</div>
+        <span class="meal-kcal">~490 kcal</span></div>
+      </div>
+      <div class="meal-card">
+        <div class="meal-time">Snack<br>4:00 pm</div>
+        <div><div class="meal-name">Pepino con limón y avena</div>
+        <div class="meal-desc">1 pepino en tiras · 2 cucharadas de avena cruda mezclada con yogur griego · agua con limón</div>
+        <span class="meal-kcal">~140 kcal</span></div>
+      </div>
+      <div class="meal-card">
+        <div class="meal-time">Cena<br>7:30 pm</div>
+        <div><div class="meal-name">Pescado al horno con verduras</div>
+        <div class="meal-desc">130 g de bonito o jurel al horno con ajo, limón y orégano · 1 taza de brócoli y zanahoria al vapor</div>
+        <span class="meal-kcal">~270 kcal</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DÍA 3 -->
+  <div id="d3" class="meal-day">
+    <div class="meals-grid">
+      <div class="meal-card">
+        <div class="meal-time">Desayuno<br>7:00 am</div>
+        <div><div class="meal-name">Batido verde proteico</div>
+        <div class="meal-desc">1 taza de espinaca · 1 plátano congelado · 1 cucharada de avena · 200 ml de leche descremada o vegetal · 1 cucharada de mantequilla de maní</div>
+        <span class="meal-kcal">~360 kcal</span></div>
+      </div>
+      <div class="meal-card">
+        <div class="meal-time">Snack<br>10:30 am</div>
+        <div><div class="meal-name">Manzana + queso fresco</div>
+        <div class="meal-desc">1 manzana · 1 tajada de queso fresco bajo en grasa (30 g)</div>
+        <span class="meal-kcal">~150 kcal</span></div>
+      </div>
+      <div class="meal-card">
+        <div class="meal-time">Almuerzo<br>1:00 pm</div>
+        <div><div class="meal-name">Quinua con atún y verduras</div>
+        <div class="meal-desc">¾ taza de quinua cocida · 1 lata de atún al agua · tomate, pepino y cebolla morada picada · aderezar con limón y sal</div>
+        <span class="meal-kcal">~460 kcal</span></div>
+      </div>
+      <div class="meal-card">
+        <div class="meal-time">Snack<br>4:00 pm</div>
+        <div><div class="meal-name">Yogur con canela</div>
+        <div class="meal-desc">1 yogur griego natural · pizca de canela · 4 fresas o arándanos</div>
+        <span class="meal-kcal">~140 kcal</span></div>
+      </div>
+      <div class="meal-card">
+        <div class="meal-time">Cena<br>7:30 pm</div>
+        <div><div class="meal-name">Omelette de verduras</div>
+        <div class="meal-desc">2 huevos batidos · espinaca, champiñones y pimiento salteados con spray · 1 tostada integral</div>
+        <span class="meal-kcal">~280 kcal</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DÍA 4 -->
+  <div id="d4" class="meal-day">
+    <div class="meals-grid">
+      <div class="meal-card">
+        <div class="meal-time">Desayuno<br>7:00 am</div>
+        <div><div class="meal-name">Avena overnight</div>
+        <div class="meal-desc">½ taza de avena remojada desde la noche en leche descremada · 1 cucharada de chía · frutas de temporada encima · miel (solo ½ cdita)</div>
+        <span class="meal-kcal">~375 kcal</span></div>
+      </div>
+      <div class="meal-card">
+        <div class="meal-time">Snack<br>10:30 am</div>
+        <div><div class="meal-name">Nueces y naranja</div>
+        <div class="meal-desc">1 naranja · 10 nueces</div>
+        <span class="meal-kcal">~165 kcal</span></div>
+      </div>
+      <div class="meal-card">
+        <div class="meal-time">Almuerzo<br>1:00 pm</div>
+        <div><div class="meal-name">Pollo guisado + arroz + ensalada</div>
+        <div class="meal-desc">120 g de pollo guisado con tomate y cebolla (sin freír) · ½ taza de arroz blanco · ensalada de pepino y zanahoria rallada</div>
+        <span class="meal-kcal">~470 kcal</span></div>
+      </div>
+      <div class="meal-card">
+        <div class="meal-time">Snack<br>4:00 pm</div>
+        <div><div class="meal-name">Zanahoria baby + hummus</div>
+        <div class="meal-desc">1 taza de zanahorias baby · 2 cucharadas de hummus casero o de tienda (sin conservantes)</div>
+        <span class="meal-kcal">~145 kcal</span></div>
+      </div>
+      <div class="meal-card">
+        <div class="meal-time">Cena<br>7:30 pm</div>
+        <div><div class="meal-name">Crema de zapallo + proteína</div>
+        <div class="meal-desc">Crema de zapallo sin crema de leche (solo zapallo, caldo, ajo y cebolla) · 100 g de pechuga de pollo desmechada encima</div>
+        <span class="meal-kcal">~255 kcal</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DÍA 5 -->
+  <div id="d5" class="meal-day">
+    <div class="meals-grid">
+      <div class="meal-card">
+        <div class="meal-time">Desayuno<br>7:00 am</div>
+        <div><div class="meal-name">Panqueques de avena y plátano</div>
+        <div class="meal-desc">1 plátano aplastado + 4 cdas de avena + 1 huevo (mezcla y cocina en sartén con spray) · yogur griego de acompañamiento</div>
+        <span class="meal-kcal">~385 kcal</span></div>
+      </div>
+      <div class="meal-card">
+        <div class="meal-time">Snack<br>10:30 am</div>
+        <div><div class="meal-name">Fruta tropical</div>
+        <div class="meal-desc">1 taza de papaya o piña en trozos · agua con hierbabuena</div>
+        <span class="meal-kcal">~110 kcal</span></div>
+      </div>
+      <div class="meal-card">
+        <div class="meal-time">Almuerzo<br>1:00 pm</div>
+        <div><div class="meal-name">Ceviche de pescado + camote</div>
+        <div class="meal-desc">150 g de pescado blanco (tilapia o cojinova) en ceviche con limón, cebolla y ají · 1 camote mediano sancochado</div>
+        <span class="meal-kcal">~430 kcal</span></div>
+      </div>
+      <div class="meal-card">
+        <div class="meal-time">Snack<br>4:00 pm</div>
+        <div><div class="meal-name">Almendras y arándanos</div>
+        <div class="meal-desc">15 almendras · ½ taza de arándanos frescos o congelados</div>
+        <span class="meal-kcal">~155 kcal</span></div>
+      </div>
+      <div class="meal-card">
+        <div class="meal-time">Cena<br>7:30 pm</div>
+        <div><div class="meal-name">Ensalada completa con pollo</div>
+        <div class="meal-desc">Lechuga, tomate, palta (¼), pepino · 100 g de pollo a la plancha en tiras · aderezo: limón, sal y 1 cdita de aceite de oliva</div>
+        <span class="meal-kcal">~310 kcal</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DÍA 6 -->
+  <div id="d6" class="meal-day">
+    <div class="meals-grid">
+      <div class="meal-card">
+        <div class="meal-time">Desayuno<br>8:00 am</div>
+        <div><div class="meal-name">Desayuno completo de sábado</div>
+        <div class="meal-desc">2 huevos revueltos · 1 rebanada de pan integral · ½ palta · 1 vaso de jugo de naranja natural (sin azúcar) · té o café</div>
+        <span class="meal-kcal">~400 kcal</span></div>
+      </div>
+      <div class="meal-card">
+        <div class="meal-time">Snack<br>11:00 am</div>
+        <div><div class="meal-name">Batido de fresa y yogur</div>
+        <div class="meal-desc">½ taza de fresas · 1 yogur griego · 100 ml de agua o leche descremada · hielo</div>
+        <span class="meal-kcal">~155 kcal</span></div>
+      </div>
+      <div class="meal-card">
+        <div class="meal-time">Almuerzo<br>1:30 pm</div>
+        <div><div class="meal-name">Seco de pollo ligero + frejoles</div>
+        <div class="meal-desc">120 g de pollo en guiso de culantro y verduras (sin freír, cocinado al vapor-guiso) · ½ taza de frejoles · arroz integral ½ taza</div>
+        <span class="meal-kcal">~495 kcal</span></div>
+      </div>
+      <div class="meal-card">
+        <div class="meal-time">Snack<br>4:30 pm</div>
+        <div><div class="meal-name">Gelatina sin azúcar + frutas</div>
+        <div class="meal-desc">1 taza de gelatina sin azúcar preparada · ½ taza de fruta picada encima</div>
+        <span class="meal-kcal">~90 kcal</span></div>
+      </div>
+      <div class="meal-card">
+        <div class="meal-time">Cena<br>7:30 pm</div>
+        <div><div class="meal-name">Pizza saludable de pita</div>
+        <div class="meal-desc">1 pan pita integral · 2 cdas de salsa de tomate natural · champiñones, pimiento, espinaca · 30 g de queso mozzarella light al horno</div>
+        <span class="meal-kcal">~300 kcal</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DÍA 7 -->
+  <div id="d7" class="meal-day">
+    <div class="meals-grid">
+      <div class="meal-card">
+        <div class="meal-time">Desayuno<br>8:30 am</div>
+        <div><div class="meal-name">Tazón de frutas y granola</div>
+        <div class="meal-desc">1 taza de frutas variadas (kiwi, fresa, uva) · 3 cdas de granola sin azúcar · yogur griego · 1 cucharadita de miel</div>
+        <span class="meal-kcal">~360 kcal</span></div>
+      </div>
+      <div class="meal-card">
+        <div class="meal-time">Snack<br>11:00 am</div>
+        <div><div class="meal-name">Té frío de hierbabuena</div>
+        <div class="meal-desc">Té de hierbabuena frío con limón y stevia · 1 puñado de nueces</div>
+        <span class="meal-kcal">~120 kcal</span></div>
+      </div>
+      <div class="meal-card">
+        <div class="meal-time">Almuerzo<br>2:00 pm</div>
+        <div><div class="meal-name">Almuerzo familiar saludable</div>
+        <div class="meal-desc">Caldo de pollo con verduras · 1 presa de pollo sin piel · 1 papa · ensalada de verduras frescas · agua con gas o natural</div>
+        <span class="meal-kcal">~460 kcal</span></div>
+      </div>
+      <div class="meal-card">
+        <div class="meal-time">Snack<br>5:00 pm</div>
+        <div><div class="meal-name">Manzana al horno con canela</div>
+        <div class="meal-desc">1 manzana cortada al horno 15 min con canela y stevia · rico y sin culpa</div>
+        <span class="meal-kcal">~95 kcal</span></div>
+      </div>
+      <div class="meal-card">
+        <div class="meal-time">Cena<br>7:30 pm</div>
+        <div><div class="meal-name">Cena ligera: ensalada proteica</div>
+        <div class="meal-desc">Atún al agua · garbanzos cocidos (½ taza) · tomate cherry · pepino · limón y sal · 1 tostada integral</div>
+        <span class="meal-kcal">~290 kcal</span></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</section>
+</div>
+
+<!-- ═══════════ RUTINAS ═══════════ -->
+<div id="tab-rutinas" class="tab-panel">
+<section>
+<div class="container">
+  <div class="stag">Entrenamiento en casa</div>
+  <h2>Tu semana de <em>movimiento</em></h2>
+  <p style="font-size:.85rem;color:var(--mu);margin-bottom:2rem">3 días de entrenamiento · Sin equipo · 40–45 min por sesión · Repite cada semana durante 21 días</p>
+
+  <div class="week-grid">
+
+    <div class="day-card">
+      <div class="day-header">
+        <h3>Lunes</h3><span class="day-type">Tren inferior</span>
+      </div>
+      <div class="day-body">
+        <ul class="exercise-list">
+          <li>Sentadillas sumo <span class="ex-sets">4×15</span></li>
+          <li>Zancadas alternas <span class="ex-sets">3×12 c/pierna</span></li>
+          <li>Puente de glúteo <span class="ex-sets">4×20</span></li>
+          <li>Sentadilla isométrica (pared) <span class="ex-sets">3×30 seg</span></li>
+          <li>Patada de glúteo en 4 apoyos <span class="ex-sets">3×15 c/pierna</span></li>
+          <li>Elevación de talones <span class="ex-sets">3×20</span></li>
+          <li>Plancha abdominal <span class="ex-sets">3×30 seg</span></li>
+        </ul>
+        <p style="font-size:.75rem;color:var(--mu);margin-top:.9rem">Descanso: 45 seg entre series · Calentamiento: 5 min de marcha y movilidad</p>
+      </div>
+    </div>
+
+    <div class="day-card" style="border-color:rgba(46,122,85,.07)">
+      <div class="day-header" style="background:var(--mu)">
+        <h3>Martes</h3><span class="day-type">Descanso activo</span>
+      </div>
+      <div class="day-body">
+        <ul class="exercise-list">
+          <li>Caminata 30 min (ritmo moderado)</li>
+          <li>Estiramientos de piernas 10 min</li>
+          <li>Respiración profunda y movilidad</li>
+        </ul>
+        <p style="font-size:.75rem;color:var(--mu);margin-top:.9rem">Mueve el cuerpo sin forzarlo. El descanso también es entrenamiento.</p>
+      </div>
+    </div>
+
+    <div class="day-card">
+      <div class="day-header">
+        <h3>Miércoles</h3><span class="day-type">Tren superior + core</span>
+      </div>
+      <div class="day-body">
+        <ul class="exercise-list">
+          <li>Flexiones de pecho (rodillas ok) <span class="ex-sets">4×10</span></li>
+          <li>Remo con botella de agua <span class="ex-sets">3×15</span></li>
+          <li>Elevación lateral de brazos <span class="ex-sets">3×12</span></li>
+          <li>Tríceps en silla <span class="ex-sets">3×12</span></li>
+          <li>Bicicleta abdominal <span class="ex-sets">3×20</span></li>
+          <li>Plancha lateral <span class="ex-sets">3×20 seg c/lado</span></li>
+          <li>Superman (espalda baja) <span class="ex-sets">3×12</span></li>
+        </ul>
+        <p style="font-size:.75rem;color:var(--mu);margin-top:.9rem">Usa botellas de agua llenas si no tienes mancuernas.</p>
+      </div>
+    </div>
+
+    <div class="day-card" style="border-color:rgba(46,122,85,.07)">
+      <div class="day-header" style="background:var(--mu)">
+        <h3>Jueves</h3><span class="day-type">Descanso activo</span>
+      </div>
+      <div class="day-body">
+        <ul class="exercise-list">
+          <li>Yoga suave o stretching 20 min</li>
+          <li>Caminata ligera si tienes energía</li>
+          <li>Hidratación y descanso mental</li>
+        </ul>
+        <p style="font-size:.75rem;color:var(--mu);margin-top:.9rem">Escucha tu cuerpo. Si estás muy cansada, este día es sagrado.</p>
+      </div>
+    </div>
+
+    <div class="day-card">
+      <div class="day-header">
+        <h3>Viernes</h3><span class="day-type">Full body + cardio</span>
+      </div>
+      <div class="day-body">
+        <ul class="exercise-list">
+          <li>Burpees modificados <span class="ex-sets">3×8</span></li>
+          <li>Sentadillas con salto <span class="ex-sets">3×10</span></li>
+          <li>Mountain climbers <span class="ex-sets">3×20</span></li>
+          <li>Flexiones + rotación <span class="ex-sets">3×8</span></li>
+          <li>Saltos de tijera (jumping jacks) <span class="ex-sets">3×30 seg</span></li>
+          <li>Puente de glúteo con pausa <span class="ex-sets">3×15</span></li>
+          <li>Plancha dinámica <span class="ex-sets">3×30 seg</span></li>
+        </ul>
+        <p style="font-size:.75rem;color:var(--mu);margin-top:.9rem">Este es el día más intenso. ¡Dale con todo!</p>
+      </div>
+    </div>
+
+    <div class="day-card" style="border-color:rgba(46,122,85,.07)">
+      <div class="day-header" style="background:var(--mu)">
+        <h3>Sábado</h3><span class="day-type">Descanso completo</span>
+      </div>
+      <div class="day-body">
+        <ul class="exercise-list">
+          <li>Sin entrenamiento estructurado</li>
+          <li>Puedes bailar, caminar o descansar</li>
+          <li>Prepara tus comidas de la semana</li>
+        </ul>
+        <p style="font-size:.75rem;color:var(--mu);margin-top:.9rem">El descanso es donde el cuerpo cambia.</p>
+      </div>
+    </div>
+
+    <div class="day-card" style="border-color:rgba(46,122,85,.07)">
+      <div class="day-header" style="background:#2d7a55">
+        <h3>Domingo</h3><span class="day-type">Reflexión y recarga</span>
+      </div>
+      <div class="day-body">
+        <ul class="exercise-list">
+          <li>Anota cómo te sentiste esta semana</li>
+          <li>Prepara tus comidas del lunes</li>
+          <li>Tómate una foto de progreso</li>
+          <li>¡Celebra que llegaste al domingo!</li>
+        </ul>
+        <p style="font-size:.75rem;color:var(--mu);margin-top:.9rem">Un reto se gana día a día, no todo de una vez.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="love-note" style="margin-top:2rem">
+    <div class="love-note-avatar">J</div>
+    <div class="love-note-body">
+      <div class="love-note-who">James para Gianella 💚</div>
+      <div class="love-note-text">Sé que a veces da pereza arrancar, pero piensa en cómo te vas a sentir <strong>después de terminar cada rutina</strong>. Ese orgullo es solo tuyo. Yo estaré siempre orgulloso de ti, hagas lo que hagas. ¡Te quiero muchísimo!</div>
+    </div>
+  </div>
+
+  <div class="progress-section">
+    <h3>¿Cómo progresa el reto?</h3>
+    <div class="week-progress">
+      <div class="wp-item"><div class="wn">Sem 1</div><div class="wl">Adaptación · Aprende la rutina, no te exijas al máximo</div></div>
+      <div class="wp-item"><div class="wn">Sem 2</div><div class="wl">Intensidad · Aumenta las series o reduce el descanso</div></div>
+      <div class="wp-item"><div class="wn">Sem 3</div><div class="wl">Potencia · Dale todo, ya conoces los ejercicios</div></div>
+    </div>
+  </div>
+</div>
+</section>
+</div>
+
+<!-- ═══════════ TIPS ═══════════ -->
+<div id="tab-tips" class="tab-panel">
+<section>
+<div class="container">
+  <div class="stag">Consejos prácticos</div>
+  <h2>Tips que hacen <em>la diferencia</em></h2>
+
+  <div class="love-note" style="margin-bottom:1.5rem">
+    <div class="love-note-avatar">J</div>
+    <div class="love-note-body">
+      <div class="love-note-who">James para Gianella 💚</div>
+      <div class="love-note-text">Estos tips los elegí porque sé cómo eres, y sé que con pequeños cambios vas a llegar lejos. <strong>Eres la mejor persona que conozco</strong>, y mereces sentirte increíble por dentro y por fuera. ¡Yo creo en ti!</div>
+    </div>
+  </div>
+
+  <div class="tips-list">
+    <div class="tip">
+      <div class="tip-icon">💧</div>
+      <div class="tip-body">
+        <h4>Toma agua antes de sentir sed</h4>
+        <p>Tu objetivo es 2 litros diarios. Empieza el día con 1 vaso grande en ayunas. Antes de cada comida toma medio vaso: ayuda a sentirte más llena más rápido y evita comer de más.</p>
+      </div>
+    </div>
+    <div class="tip">
+      <div class="tip-icon">🌙</div>
+      <div class="tip-body">
+        <h4>Cena antes de las 8 pm</h4>
+        <p>Tu metabolismo baja en la noche. No tienes que cenar poco, pero sí cenar ligero y evitar carbohidratos pesados (arroz, pan, papa) después de las 7 pm. Prioriza proteína y verduras.</p>
+      </div>
+    </div>
+    <div class="tip">
+      <div class="tip-icon">🏋️</div>
+      <div class="tip-body">
+        <h4>Tips para el gimnasio</h4>
+        <p>Si tienes acceso al gym, enfócate en máquinas de piernas (prensa, abductora, hip thrust) y cardio en cinta o elíptica 20 min post entrenamiento. No necesitas pesas pesadas, necesitas consistencia. Lleva siempre tu botella de agua y usa ropa cómoda.</p>
+      </div>
+    </div>
+    <div class="tip">
+      <div class="tip-icon">🛒</div>
+      <div class="tip-body">
+        <h4>Compra inteligente en el mercado</h4>
+        <p>Prioriza: avena, huevos, pollo, lentejas, quinua, verduras de temporada (brócoli, zanahoria, zapallo), frutas y yogur griego. Evita comprar snacks empaquetados, galletas y gaseosas. Lo que no está en tu casa no te tienta.</p>
+      </div>
+    </div>
+    <div class="tip">
+      <div class="tip-icon">🍽️</div>
+      <div class="tip-body">
+        <h4>Come despacio y sin pantallas</h4>
+        <p>Tu cerebro tarda 20 minutos en recibir la señal de saciedad. Si comes rápido o distraída, terminas comiendo más sin darte cuenta. Pon el celular de lado mientras comes.</p>
+      </div>
+    </div>
+    <div class="tip">
+      <div class="tip-icon">😴</div>
+      <div class="tip-body">
+        <h4>Duerme 7–8 horas</h4>
+        <p>Dormir mal dispara el cortisol y el hambre. Si duermes poco, tu cuerpo pide más azúcar y carbohidratos. El sueño es tan importante como el ejercicio para bajar de peso.</p>
+      </div>
+    </div>
+    <div class="tip">
+      <div class="tip-icon">📸</div>
+      <div class="tip-body">
+        <h4>Tómate fotos cada semana</h4>
+        <p>El peso en la balanza no lo dice todo. Las fotos muestran cambios reales que el número no refleja. Tómate una foto los domingos, misma ropa, misma hora. En 3 semanas verás la diferencia.</p>
+      </div>
+    </div>
+    <div class="tip">
+      <div class="tip-icon">🚫</div>
+      <div class="tip-body">
+        <h4>Lo que debes reducir (no eliminar)</h4>
+        <p>Azúcar añadida, harinas refinadas (pan blanco, fideos blancos), frituras, gaseosas, alcohol y salsas industriales (mayonesa, ketchup en exceso). No se trata de prohibir, sino de hacer espacio para los alimentos que te nutren de verdad.</p>
+      </div>
+    </div>
+    <div class="tip">
+      <div class="tip-icon">✅</div>
+      <div class="tip-body">
+        <h4>Métodos de cocción que te favorecen</h4>
+        <p>Al vapor · a la plancha · horneado · hervido · salteado con spray vegetal. Evita freír. Si usas aceite, una cucharadita de aceite de oliva es suficiente para cualquier preparación.</p>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+</div>
+
+<!-- ═══════════ EDUCACIÓN NUTRICIONAL ═══════════ -->
+<div id="tab-educacion" class="tab-panel">
+<section>
+<div class="container">
+  <div class="stag">Educación nutricional</div>
+  <h2>Entiende lo que <em>comes</em></h2>
+  <p style="font-size:.88rem;color:var(--mu);margin-bottom:1.25rem">No se trata de contar calorías para siempre. Se trata de aprender a elegir. Cuando entiendes por qué, los cambios duran.</p>
+
+  <div class="love-note" style="margin-bottom:2rem">
+    <div class="love-note-avatar">J</div>
+    <div class="love-note-body">
+      <div class="love-note-who">James para Gianella 💚</div>
+      <div class="love-note-text">Quise que entendieras el "por qué" detrás de cada cosa, porque <strong>tú eres inteligente y mereces saber</strong>, no solo seguir reglas a ciegas. Aprender esto es un regalo que nadie te puede quitar. ¡Estoy tan orgulloso de ti, Gia!</div>
+    </div>
+  </div>
+
+  <div class="edu-grid">
+    <div class="edu-card">
+      <div class="ei">🥩</div>
+      <h3>¿Qué son las proteínas?</h3>
+      <p>Son el material de construcción de tus músculos. Cuando haces ejercicio, tus fibras musculares se rompen y la proteína las repara más fuertes. También te mantienen llena por más tiempo.</p>
+      <ul>
+        <li>Pollo, huevo, atún, pescado</li>
+        <li>Lentejas, garbanzos, quinua</li>
+        <li>Yogur griego, queso fresco</li>
+      </ul>
+    </div>
+    <div class="edu-card">
+      <div class="ei">🍚</div>
+      <h3>¿Son malos los carbohidratos?</h3>
+      <p>No. Son tu principal fuente de energía. El problema no es el carbohidrato, es la calidad y la cantidad. Los carbohidratos integrales (avena, arroz integral, quinua) liberan energía lentamente y no generan picos de glucosa.</p>
+      <ul>
+        <li>Buenos: avena, arroz integral, papa, camote</li>
+        <li>Moderados: arroz blanco, pan integral</li>
+        <li>Reducir: azúcar, galletas, pan blanco</li>
+      </ul>
+    </div>
+    <div class="edu-card">
+      <div class="ei">🥑</div>
+      <h3>Grasas buenas (no engordan)</h3>
+      <p>Las grasas saludables son necesarias para tus hormonas, tu cerebro y para absorber vitaminas. El error es mezclarlas con azúcar o comerlas en exceso.</p>
+      <ul>
+        <li>Palta · nueces · almendras</li>
+        <li>Aceite de oliva extra virgen</li>
+        <li>Semillas de chía y linaza</li>
+        <li>Pescado (omega 3)</li>
+      </ul>
+    </div>
+    <div class="edu-card">
+      <div class="ei">📊</div>
+      <h3>El déficit calórico (sin obsesionarse)</h3>
+      <p>Para bajar de peso necesitas consumir menos calorías de las que gastas. Tu mantenimiento es ~1,750 kcal (con 68 kg y actividad moderada). El plan de 1,450 kcal crea un déficit de ~300 kcal/día, lo que equivale a perder aprox. 1 kg cada 2.5 semanas de forma sostenible.</p>
+    </div>
+    <div class="edu-card">
+      <div class="ei">🩸</div>
+      <h3>Azúcar e insulina</h3>
+      <p>Cuando comes azúcar, tu páncreas libera insulina para bajarla. La insulina alta bloquea la quema de grasa. Por eso reducir el azúcar añadida es uno de los cambios más poderosos que puedes hacer.</p>
+      <ul>
+        <li>Cambia gaseosas por agua con limón</li>
+        <li>Usa stevia o canela en vez de azúcar</li>
+        <li>Lee etiquetas: el "sin grasa" suele tener más azúcar</li>
+      </ul>
+    </div>
+    <div class="edu-card">
+      <div class="ei">🌿</div>
+      <h3>Fibra: tu mejor aliada</h3>
+      <p>La fibra alimenta tus bacterias intestinales buenas, te mantiene llena más tiempo y mejora tu digestión. La mayoría de personas come la mitad de la fibra que necesita.</p>
+      <ul>
+        <li>Verduras de todo tipo</li>
+        <li>Frutas con cáscara (manzana, pera)</li>
+        <li>Legumbres: lentejas, garbanzos, frejoles</li>
+        <li>Avena, chía, linaza</li>
+      </ul>
+    </div>
+  </div>
+
+  <div style="background:var(--g1);color:#fff;border-radius:20px;padding:2rem;margin-top:2rem">
+    <div class="stag" style="color:var(--acc)">Para recordar siempre</div>
+    <h2 style="color:#fff;margin-bottom:1rem">La regla del <em style="color:var(--acc)">plato</em></h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem">
+      <div style="background:rgba(255,255,255,.08);border-radius:12px;padding:1rem;text-align:center">
+        <div style="font-size:2rem">🥗</div>
+        <div style="font-size:1.4rem;font-family:'Instrument Serif',serif;color:var(--acc)">½ plato</div>
+        <div style="font-size:.78rem;opacity:.65;margin-top:.25rem">Verduras y ensaladas</div>
+      </div>
+      <div style="background:rgba(255,255,255,.08);border-radius:12px;padding:1rem;text-align:center">
+        <div style="font-size:2rem">🍗</div>
+        <div style="font-size:1.4rem;font-family:'Instrument Serif',serif;color:var(--acc)">¼ plato</div>
+        <div style="font-size:.78rem;opacity:.65;margin-top:.25rem">Proteína (pollo, huevo, pescado)</div>
+      </div>
+      <div style="background:rgba(255,255,255,.08);border-radius:12px;padding:1rem;text-align:center">
+        <div style="font-size:2rem">🍚</div>
+        <div style="font-size:1.4rem;font-family:'Instrument Serif',serif;color:var(--acc)">¼ plato</div>
+        <div style="font-size:.78rem;opacity:.65;margin-top:.25rem">Carbohidrato de calidad</div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+</div>
+
+<div style="background:var(--g1);color:#fff;text-align:center;padding:3rem 1.5rem">
+  <div style="max-width:520px;margin:0 auto">
+    <div style="font-size:2.5rem;margin-bottom:1rem">🦖</div>
+    <p style="font-family:'Instrument Serif',serif;font-size:1.5rem;line-height:1.4;margin-bottom:1rem;color:#fff">
+      "Gianella, eres la persona más <em style="color:var(--acc)">bonita, fuerte y especial</em> que existe. Este reto es tuyo, y yo estaré aquí en cada paso."
+    </p>
+    <p style="font-size:.85rem;color:rgba(255,255,255,.55)">Con todo mi amor — <strong style="color:var(--acc)">James</strong></p>
+  </div>
+</div>
+
+<footer>
+  <strong>Plan Fit · Gianella</strong> · Reto 21 días · Julio 2025<br/>
+  <span style="margin-top:.3rem;display:block;font-size:.72rem">Hecho con 🦖 por James</span>
+</footer>
+
+<!-- ══ SPLASH ROMÁNTICO ══ -->
+<style>
+#splash{
+  position:fixed;inset:0;z-index:99999;
+  background:#0d2b1e;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:2rem;
+  transition:opacity .8s ease;
+}
+#splash.hide{opacity:0;pointer-events:none}
+
+.splash-dinos{font-size:2.2rem;letter-spacing:.4em;margin-bottom:1.5rem;animation:dinowave 1.4s ease-in-out infinite alternate}
+@keyframes dinowave{from{transform:translateY(0)}to{transform:translateY(-8px)}}
+
+.splash-msg{
+  font-family:'Instrument Serif',serif;
+  font-size:clamp(1.1rem,4vw,1.5rem);
+  color:#fff;line-height:1.7;
+  max-width:480px;margin:0 auto 2rem;
+}
+.splash-msg em{font-style:italic;color:#f5c842}
+
+.splash-btn{
+  background:#f5c842;color:#1a4a35;
+  border:none;border-radius:100px;
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:1rem;font-weight:600;
+  padding:.9rem 2rem;cursor:pointer;
+  transition:transform .15s,box-shadow .15s;
+  box-shadow:0 4px 20px rgba(245,200,66,.35);
+}
+.splash-btn:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 8px 28px rgba(245,200,66,.45)}
+.splash-btn:active{transform:scale(.97)}
+
+/* lluvia dinos */
+.dino-rain{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:99998;overflow:hidden;display:none}
+.dino-rain.active{display:block}
+.dino{position:absolute;top:-60px;user-select:none;animation:dinofall linear forwards;opacity:0}
+@keyframes dinofall{
+  0%{transform:translateY(-60px) rotate(-10deg);opacity:0}
+  6%{opacity:.9}
+  88%{opacity:.75}
+  100%{transform:translateY(110vh) rotate(18deg);opacity:0}
+}
+</style>
+
+<div id="splash">
+  <div class="splash-dinos">🦖 🦖 🦖</div>
+  <p class="splash-msg">
+    No pude conseguirte el boleto para iniciar el viaje fitness con la especialista Andrea Arroyo,
+    pero sí quise darte esta sorpresa.<br><br>
+    <em>No soy nutricionista ni nada parecido, pero sabes que por ti yo aprendo de todo.</em>
+    <span style="font-size:1.3rem"> 🦖</span>
+  </p>
+  <button class="splash-btn" onclick="closeSplash()">💚 Acepta el reto amor 🦖</button>
+</div>
+
+<div class="dino-rain" id="dinoRain"></div>
+
+<script>
+/* ── SPLASH ── */
+function closeSplash(){
+  const s = document.getElementById('splash');
+  s.classList.add('hide');
+  setTimeout(()=>s.remove(), 850);
+  spawnRain();
+}
+
+/* ── LLUVIA 5 seg ── */
+let rainTimer = null;
+function spawnRain(){
+  const rain = document.getElementById('dinoRain');
+  rain.innerHTML = '';
+  rain.classList.add('active');
+  for(let i=0;i<22;i++){
+    const d = document.createElement('span');
+    d.className = 'dino';
+    d.textContent = '🦖';
+    const left = Math.random()*100;
+    const delay = Math.random()*4.5;
+    const dur = 3.5 + Math.random()*2.5;
+    const size = 1.1 + Math.random()*1.2;
+    d.style.cssText = `left:${left}%;animation-delay:${delay}s;animation-duration:${dur}s;font-size:${size}rem`;
+    rain.appendChild(d);
+  }
+  clearTimeout(rainTimer);
+  rainTimer = setTimeout(()=>{
+    rain.classList.remove('active');
+    rain.innerHTML='';
+  }, 5000);
+}
+
+/* ── TABS ── */
+function showTab(id, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  spawnRain();
+}
+
+/* ── DÍAS ── */
+function showDay(id, btn) {
+  document.querySelectorAll('.meal-day').forEach(d=>d.classList.remove('active'));
+  document.querySelectorAll('.day-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
